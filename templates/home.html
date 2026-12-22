@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %} Home- Expense Tracker {% endblock %}
+{% block content %}
+    <div class="card" style="text-align: center; padding: 3rem;" >
+        <h1 style="text-align: center;">Welcome to Expense Tracker</h1>
+        <p>Track your spendings stay in control.</p>
+        {% if session.get('user_id') %}
+            <p>Visit Dashboard to track your Expenses</p>
+            <br>
+            <a href="url_for('dashboard.html')" class="button" style="align-items: center;text-decoration: none;">Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('register') }}" class="button">Get Started</a>
+            &nbsp;
+            <a href="{{ url_for('login') }}" class="button">Login</a>
+        {% endif %}
+    </div>
+{% endblock %}

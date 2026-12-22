@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %} MyExpenses- Expense Tracker {% endblock %}
+{% block content %}
+{%if use %}
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding: 10px 5px;">
+
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700;">
+            My Expenses
+        </h1>
+
+        <a href="{{url_for('add_expenses')}}" class="button" style="display: inline-block; padding: 11px 20px; text-decoration: none;"> + Add Expense</a>
+
+    </div>
+
+    <div style="background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+
+    {% for exp in use %}
+
+            <div style="display: flex; align-items: center; gap: 20px; padding: 18px 15px; border-bottom: 1px solid #eee; border-radius: 8px;">
+
+                <span style="color: green; width: 100px; font-weight: 600; text-transform: capitalize; padding: 6px 10px; background: #f0f8f0; border-radius: 6px; text-align: center;">
+                    {{ exp.category.capitalize() }}
+                </span>
+
+                <span style="flex: 1; font-weight: 600; color: #222; font-size: 15px;">
+                    {{ exp.description}}
+                </span>
+
+                <span style="color: #e67e00; width: 100px; font-weight: 700; font-size: 16px;">
+                    ₹{{ exp.amount }}
+                </span>
+
+                <small style="color: #777; width: 100px; font-size: 13px;">
+                    {{ exp.date }}
+                </small>
+
+                <a href="{{url_for('expenses_detail',expenses_id=exp.id)}}" class="button" style="background-color: green; text-decoration: none;">View</a>
+
+            <a href="{{url_for('delete_expenses',expense_id=exp.id)}}" class="button" style="background-color: orangered;">Delete</a>
+            
+
+            </div>
+            {% endfor %}
+
+    {% else %}
+
+    <div class="card" style="text-align: center; margin:auto ;align-items: center ;background-color: rgb(132, 140, 208); padding: 40px 20px; border-radius: 10px;">
+
+        <p style="color: rgb(7, 35, 87); font-size: 16px; font-weight: 500; margin-bottom: 15px;">
+            No Expenses Record Found!
+        </p>
+
+        <a href="{{url_for('add_expenses')}}"
+           style="color: rgb(7, 35, 87); font-weight: 600;">
+            Add your First one!
+        </a>
+
+    </div>
+
+
+</div>
+
+
+{% endif %}
+{% endblock %}

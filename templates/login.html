@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %} Dashboard- Expense Tracker {% endblock %}
+{% block content %}
+<div class="card" style="max-width: 400px; margin: auto;">
+    <h2>Login</h2>
+    <br>
+    <form method="POST">
+        {{form.hidden_tag()}}
+        <div style="margin-bottom: 1rem;">
+            {{form.email.label}}
+            {{form.email(placeholder="Enter your Email") }}
+            {% for error in form.email.errors %}
+                <small style="color: red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+        <div style="margin-bottom: 1rem;">
+            {{form.password.label}}
+            {{form.password(placeholder="Enter your Password") }}
+            {% for error in form.password.errors %}
+                <small style="color: red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+        <div style="margin-bottom: 1rem;">
+        {{ form.submit(class="button")}}
+        </div>
+    </form>
+    <br>
+    <p style="color: cornflowerblue;">Don't have an account? <a href="{{ url_for('register') }}">Create here</a></p>
+</div>
+{% endblock %}
