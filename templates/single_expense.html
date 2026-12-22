@@ -11,7 +11,7 @@
     <br>
     <a href="{{url_for('expenses')}}" class="button" style="text-decoration: none;">Back</a>
 
-    <form method="POST" action="{{url_for('delete_expenses',expenses_id=expense.id)}}" style="display: inline;">
+    <form method="POST" action="{{url_for('delete_expenses',expense_id=expense.id)}}" style="display: inline;">
         <button type="submit" onclick="return confirm('Delete this Expense?')">Delete</button>
     
     </form>
